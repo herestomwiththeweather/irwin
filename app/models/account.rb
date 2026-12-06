@@ -362,7 +362,7 @@ class Account < ApplicationRecord
     self.followers = actor['followers']
     self.inbox = actor['inbox']
     self.outbox = actor['outbox']
-    self.url = actor['url'].present? ? actor['url'] : actor['id']
+    self.url = Account.extract_url(actor['url']) || actor['id']
 
     if actor['icon'].present?
       self.icon = actor['icon'].is_a?(Array) ? actor['icon'][0]['url'] : actor['icon']['url']
@@ -399,8 +399,16 @@ class Account < ApplicationRecord
     user.present?
   end
 
-  def bsky_url
-    (JSON.parse(url).is_a?(Array) rescue false) ? JSON.parse(url)[0] : url
+  # actor url may be a string, object, or an array of either
+  def self.extract_url(actor_url_value)
+    case actor_url_value
+    when String
+      actor_url_value.presence
+    when Hash
+      actor_url_value['href'].presence
+    when Array
+      actor_url_value.map { |elem| extract_url(elem) }.compact.find { |u| u.start_with?('http') }
+    end
   end
 
   def bsky?
