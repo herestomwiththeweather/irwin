@@ -98,4 +98,5 @@ Rails.application.routes.draw do
 
   get '/authorize_interaction' => 'intents#follow'
   get '/intents/like' => 'intents#like'
+  post "/csp-violation-report-endpoint", to: "csp_violation_reports#create"
 end

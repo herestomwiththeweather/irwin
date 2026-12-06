@@ -10,9 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_24_194956) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "access_tokens", force: :cascade do |t|
     t.string "token"
@@ -105,6 +105,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_24_194956) do
     t.string "url"
     t.string "name"
     t.string "logo_url"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "csp_violation_reports", force: :cascade do |t|
+    t.string "violated_directive"
+    t.string "effective_directive"
+    t.text "blocked_uri"
+    t.text "document_uri"
+    t.text "source_file"
+    t.integer "line_number"
+    t.integer "column_number"
+    t.string "disposition"
+    t.text "original_policy"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

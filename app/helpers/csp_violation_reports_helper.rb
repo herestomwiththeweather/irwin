@@ -1,0 +1,2 @@
+module CspViolationReportsHelper
+end
